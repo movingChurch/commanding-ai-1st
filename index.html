@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>인공지능 다스리기 1기 · 인공지능 기본 사용법부터 인공지능으로 업무하기까지</title>
-<meta name="description" content="2027년 1월 2일부터 5월 1일까지 매주 토요일 오전, 조이풀교회 현장 또는 줌. 원리를 이해하면서 내 컴퓨터에 내 인공지능 비서를 직접 만들어 갑니다. 얼리버드 299,000원은 2026년 12월 6일(일) 23:59까지.">
+<meta name="description" content="원리를 이해하면서 내 인공지능 비서를 같이 만들어 갑니다. 2027년 1월 2일부터 5월 1일까지 매주 토요일 오전, 조이풀교회 현장 또는 줌. 얼리버드 299,000원은 2026년 12월 6일(일) 23:59까지.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="인공지능 다스리기 1기 · 인공지능 기본 사용법부터 인공지능으로 업무하기까지">
@@ -510,10 +510,6 @@
   .buybar .p .sub { font-size: var(--garden-meta-size); color: var(--color-fg-muted); margin-left: var(--space-2); }
   .buybar .p .title { display: block; font-size: var(--garden-label-size); color: var(--color-fg-muted); letter-spacing: .04em; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-  }
   @media (max-width: 760px) {
     .hero-grid { grid-template-columns: 1fr; }
     .tiers, .bounds, .paths, .outcome { grid-template-columns: 1fr; }
@@ -585,7 +581,6 @@
     .metastrip > div:nth-child(-n+2) { border-bottom: 1px solid var(--color-border-subtle); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .btn-primary { transition: none; }
   }
 
@@ -944,20 +939,25 @@
     .review { padding: 1.25rem; }
     .review blockquote { font-size: 1rem; }
   }
+  /* ═══ 1기 v2 페이지: 짧은 구성 ═══ */
+  .wk-lead { margin: var(--space-2) 0 0; color: var(--color-fg-muted); max-width: var(--garden-measure); }
+  .faq-notes { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-3); max-width: 46rem; }
+  .faq-notes li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-3); font-size: var(--garden-meta-size); line-height: 1.7; color: var(--color-fg-muted); }
+  .faq-notes b { color: var(--color-fg-strong); font-weight: 700; }
+  @media (max-width: 640px) { .faq-notes li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
+  #s-teacher .subhead { margin-top: var(--space-12); }
+  .scene.closing .included { text-align: left; max-width: 40rem; margin: var(--space-8) auto; }
 </style>
 
 <nav class="scenenav" id="scenenav" aria-label="구역 이동">
   <a href="#s-hero" class="on"><span class="lb">소개</span><span class="dot"></span></a>
-  <a href="#s-problem"><span class="lb">왜 필요한가</span><span class="dot"></span></a>
+  <a href="#s-why"><span class="lb">왜 필요한가</span><span class="dot"></span></a>
+  <a href="#s-price"><span class="lb">가격</span><span class="dot"></span></a>
+  <a href="#s-course"><span class="lb">16주 과정</span><span class="dot"></span></a>
   <a href="#s-target"><span class="lb">수강 대상</span><span class="dot"></span></a>
-  <a href="#s-after"><span class="lb">학습 목표</span><span class="dot"></span></a>
-  <a href="#s-make"><span class="lb">결과물</span><span class="dot"></span></a>
-  <a href="#s-curri"><span class="lb">커리큘럼</span><span class="dot"></span></a>
-  <a href="#s-get"><span class="lb">구성</span><span class="dot"></span></a>
-  <a href="#s-reviews"><span class="lb">수강 후기</span><span class="dot"></span></a>
-  <a href="#s-check"><span class="lb">신청 전 확인</span><span class="dot"></span></a>
+  <a href="#s-teacher"><span class="lb">개발대장</span><span class="dot"></span></a>
   <a href="#s-faq"><span class="lb">자주 묻는 질문</span><span class="dot"></span></a>
-  <a href="#s-price"><span class="lb">가격과 신청</span><span class="dot"></span></a>
+  <a href="#s-apply"><span class="lb">신청</span><span class="dot"></span></a>
 </nav>
 
 <!-- ═══ 01 HERO ═══ -->
@@ -967,14 +967,14 @@
       <div>
         <div class="course-eyebrow"><span class="mark"></span><span>교회용 강의 · 인공지능 다스리기 1기</span></div>
         <h1><span class="over-title">인공지능 기본 사용법부터</span>인공지능으로<br>업무하기까지</h1>
-        <p class="promise"><b>원리를 이해하면서 내 인공지능 비서를 직접 만들어 갑니다.</b> 이 비서는 내 컴퓨터에 설치해 두는 인공지능입니다. 내 일의 양식과 기준을 적은 설명서를 먼저 읽고 내 문서 파일을 직접 열어 고칩니다. 매주 토요일 코딩 없이 같이 만들면서 인공지능이 내 말을 어떻게 알아듣고 왜 가끔 틀리는지 원리를 익힙니다. 16주 뒤에는 그 원리로 내 일터와 사업, 사역에 인공지능을 여러 방식으로 적용할 기반을 쌓습니다.</p>
+        <p class="promise"><b>원리를 이해하면서 내 인공지능 비서를 같이 만들어 갑니다.</b> 16주 동안 인공지능이 움직이는 원리를 익혀 내 일터와 사역에 여러 방식으로 적용할 기반을 쌓습니다.</p>
         <div class="hero-teacher">
           <svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(48% 0.16 158 / .16)"/><circle cx="30" cy="24" r="9" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M14 54a16 16 0 0 1 32 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><rect x="44" y="16" width="13" height="10" rx="2" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M50.5 16v-3.5" stroke="oklch(48% 0.008 90)"/><circle cx="50.5" cy="11" r="1.5" fill="oklch(42% 0.14 158)" stroke="none"/><circle cx="48" cy="21" r="1.2" fill="oklch(48% 0.008 90)" stroke="none"/><circle cx="53" cy="21" r="1.2" fill="oklch(48% 0.008 90)" stroke="none"/></svg>
-          <span>강사 <b>개발대장</b>과 같이 합니다 · 13년 차 소프트웨어 아키텍트</span>
+          <span><b>개발대장</b>과 매주 토요일 같이 만듭니다</span>
         </div>
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScMMrUAnOMH92W9ywit6_1FUEVDUB-O7mseb-deKPAyK4X7kg/viewform">신청서 작성하기</a>
-          <a class="ghost-link" href="#s-after">16주 뒤에 뭐가 남나요 →</a>
+          <a class="ghost-link" href="#s-price">가격 보기 →</a>
         </div>
       </div>
       <div class="hero-art" role="img" aria-label="나눔지를 만들어 달라고 말하면 인공지능이 내 컴퓨터에서 내 일 설명서를 먼저 읽고 내 파일에서 일한 뒤 결과는 내가 확인하는 장면. 아래에는 1월 9일 기본 사용법부터 5월 1일 업무하기까지 이어지는 토요일 수업 줄">
@@ -1053,12 +1053,12 @@
   </div>
 </section>
 
-<!-- ═══ 02 PROBLEM ═══ -->
-<section class="scene problem reveal" id="s-problem">
+<!-- ═══ 02 WHY ═══ -->
+<section class="scene problem" id="s-why">
   <div class="container">
     <div class="eyebrow">이런 적 있으시죠</div>
     <h2>인공지능을 써 보긴 했는데,<br>일은 여전히 내가 한다.</h2>
-    <p class="lede">ChatGPT에 물어보면 답은 잘 써 줍니다. 그런데 시킬 때마다 같은 설명을 처음부터 다시 해야 합니다. 답을 복사해 내 파일에 옮겨 붙이고 어긋난 곳을 고치다 보면 직접 하는 것보다 오래 걸립니다. 혼자 따라 해 보다 인공지능을 컴퓨터에 설치하는 데서 막히기도 합니다. <b>1기에서는 원리를 이해하면서 내 컴퓨터에 내 인공지능 비서를 직접 만들고 일을 맡겨 결과를 확인하는 데까지 갑니다.</b></p>
+    <p class="lede">ChatGPT에 물어보면 답은 잘 써 줍니다. 그런데 시킬 때마다 같은 설명을 처음부터 다시 하고, 받은 답을 내 파일에 옮겨 붙여 고치다 보면 직접 하는 것보다 오래 걸립니다. <b>인공지능이 왜 그렇게 움직이는지 알면 내 일에 맞게 맡기는 방법이 보입니다.</b></p>
     <div class="graveyard" aria-label="인공지능을 쓰다 멈춰 있는 일">
       <span class="tomb">매번 처음부터 다시 하는 설명</span>
       <span class="tomb">복사해서 옮겨 붙이는 답</span>
@@ -1070,189 +1070,52 @@
   </div>
 </section>
 
-<!-- ═══ 03 TARGET ═══ -->
-<section class="scene target reveal" id="s-target">
+<!-- ═══ 03 PRICE ═══ -->
+<section class="scene" id="s-price" style="background:var(--color-bg-muted)">
   <div class="container">
-    <div class="eyebrow">수강 대상</div>
-    <h2>일터와 사역에서<br>인공지능을 쓰려는 분</h2>
-    <div class="stories">
-      <article class="story">
-        <div class="pic"><svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(60% 0.13 158 / .18)"/><circle cx="32" cy="25" r="8" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M17 52a15 15 0 0 1 30 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><rect x="42" y="14" width="12" height="15" rx="2" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M45 19h6M45 23h4" stroke="oklch(48% 0.008 90)"/></svg></div>
-        <div class="s-body">
-          <div class="s-who">직장인과 사업하시는 분 · 회사 일과 내 사업</div>
-          <p class="s-tale">보고서나 안내 메일을 인공지능에게 시켜 보지만 받은 답을 옮겨 붙이고 고치는 일은 여전히 내 몫입니다. 유료 구독료는 매달 나가는데 일하는 방식은 그대로입니다. <span class="turn">여기서는 보고서 양식, 말투, 꼭 넣을 내용 같은 내 일의 기준을 글로 적어 둡니다.</span> 이 수업에서는 이 글을 설명서라고 부릅니다. 인공지능은 일하기 전에 설명서를 먼저 읽고 그 기준대로 일합니다. 나온 결과는 확인할 것을 적어 둔 목록을 보며 내가 확인합니다.</p>
-        </div>
-      </article>
-      <article class="story">
-        <div class="pic"><svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(60% 0.13 158 / .18)"/><circle cx="32" cy="25" r="8" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M17 52a15 15 0 0 1 30 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M42 21l8-6 8 6" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><rect x="44" y="21" width="12" height="10" rx="1" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M50 7v6M47.5 9.5h5" stroke="oklch(42% 0.14 158)"/><path d="M50 31v-4" stroke="oklch(48% 0.008 90)"/></svg></div>
-        <div class="s-body">
-          <div class="s-who">사역자와 성도 · 매주 돌아오는 교회 문서</div>
-          <p class="s-tale">설교 요약, 소그룹 나눔지, 교회 공지를 매주 맡고 있습니다. 인공지능에게 시켜 봐도 형식이 매번 달라 결국 다시 손이 갑니다. <span class="turn">여기서는 그 문서의 형식과 기준을 설명서로 남겨 인공지능이 먼저 읽게 하고 매주 돌아오는 정리는 정해 둔 시간에 켜 둔 내 컴퓨터에서 인공지능이 해 두게 합니다.</span> 나는 나온 결과를 읽고 확인합니다.</p>
-        </div>
-      </article>
-    </div>
-    <p class="target-close">어느 쪽이든 같은 수업에서 같은 원리를 배우고 비서는 각자 자기 일에 맞게 만듭니다. 코딩 같은 개발 지식이나 인공지능을 써 본 경험은 없어도 됩니다.</p>
-  </div>
-</section>
-
-<!-- ═══ 03b AFTER ═══ -->
-<section class="scene reveal" id="s-after">
-  <div class="container">
-    <div class="eyebrow">학습 목표</div>
-    <h2>16주 뒤에 이렇게 됩니다</h2>
-    <p class="lede">16주 동안 내 인공지능 비서를 직접 만들면서 인공지능이 내 말을 어떻게 알아듣고 왜 가끔 틀리는지 원리를 익힙니다. <b>그 원리로 내 일터와 사업, 사역에 인공지능을 여러 방식으로 적용할 기반을 쌓는 것</b>이 1기의 목표입니다. 걸리는 시간은 사람마다 다릅니다.</p>
-    <div class="ba-cards">
-    <div class="ba-card compare">
-      <div class="s-who">속성편과 1기</div>
-      <div class="oflow two"><div><i>4주 속성편</i>개발대장이 미리 만들어 둔 인공지능 비서로 내 일을 바로 맡겨 봤습니다.</div><div><i>1기 16주</i>인공지능이 내 말을 어떻게 알아듣는지 원리를 이해하면서 내 인공지능 비서를 처음부터 직접 만들어 갑니다.</div></div>
-    </div>
-    <div class="subhead">만든 비서를 내 일에 적용한 예</div>
-      <article class="ba-card">
-        <div class="s-who">직장인과 사업하시는 분 · 회사 일과 내 사업</div>
-        <div class="ba-row">
-          <span class="ba-what">주간 보고</span>
-          <div class="oflow two"><div><i>지금</i>보고서를 시킬 때마다 회사 양식부터 다시 설명합니다.</div><div><i>16주 뒤</i>양식과 기준을 적어 둔 설명서를 인공지능이 먼저 읽고 보고서 초안을 만듭니다.</div></div>
-        </div>
-        <div class="ba-row">
-          <span class="ba-what">문서 고치기</span>
-          <div class="oflow two"><div><i>지금</i>받은 답을 복사해 내 문서에 옮겨 붙이고 하나하나 고칩니다.</div><div><i>16주 뒤</i>인공지능이 내 컴퓨터의 문서 파일을 열어 바로 고칩니다. 나는 확인할 것을 적은 목록을 보며 결과를 확인하고 잘못 고친 곳은 고치기 전으로 되돌립니다.</div></div>
-        </div>
-        <div class="ba-row">
-          <span class="ba-what">매주 하는 정리</span>
-          <div class="oflow two"><div><i>지금</i>매주 돌아오는 정리를 결국 내 손으로 합니다.</div><div><i>16주 뒤</i>정해 둔 시간이 되면 켜 둔 내 컴퓨터에서 인공지능이 정리를 해 둡니다. 나는 정리된 결과를 열어 확인합니다.</div></div>
-        </div>
-      </article>
-      <article class="ba-card">
-        <div class="s-who">사역자와 성도 · 매주 돌아오는 교회 문서</div>
-        <div class="ba-row">
-          <span class="ba-what">설교 요약</span>
-          <div class="oflow two"><div><i>지금</i>요약을 시킬 때마다 길이와 형식이 달라 다시 손봅니다.</div><div><i>16주 뒤</i>우리 교회 요약 형식을 설명서로 남겨 두면 인공지능이 그 형식대로 초안을 만듭니다. 나는 말씀의 뜻이 바르게 담겼는지 확인합니다.</div></div>
-        </div>
-        <div class="ba-row">
-          <span class="ba-what">소그룹 나눔지</span>
-          <div class="oflow two"><div><i>지금</i>매주 빈 문서를 열고 나눔지를 처음부터 만듭니다.</div><div><i>16주 뒤</i>잘 만든 나눔지 방식을 "나눔지 만들기" 같은 이름으로 저장해 둡니다. 다음 주에는 본문을 주고 "나눔지 만들기"라고 하면 저장한 방식대로 초안을 만듭니다.</div></div>
-        </div>
-        <div class="ba-row">
-          <span class="ba-what">교회 공지</span>
-          <div class="oflow two"><div><i>지금</i>단톡방에 올릴 공지를 몇 번씩 고쳐 씁니다.</div><div><i>16주 뒤</i>인공지능과 함께 쓴 공지를 읽을 성도에게 맞게 다듬어 단톡방에 올립니다.</div></div>
-        </div>
-      </article>
-    </div>
-    <div class="ba-bottom">
-      <div class="included take">
-        <h4>16주 뒤 가져가는 것</h4>
-        <ul>
-          <li><div><b>내가 직접 만든 인공지능 비서</b><span>내 컴퓨터에 설치한 인공지능이 내 일 설명서를 먼저 읽고 내 문서 파일을 직접 열어 고칩니다</span></div></li>
-          <li><div><b>인공지능의 동작 원리</b><span>인공지능이 내 말을 어떻게 알아듣고 왜 가끔 틀리는지 비서를 만들며 익힙니다</span></div></li>
-          <li><div><b>내 일 설명서</b><span>내 일의 양식과 기준을 적은 글입니다. 인공지능이 일하기 전에 먼저 읽습니다</span></div></li>
-          <li><div><b>이름을 붙여 저장한 일 방식</b><span>잘 됐던 방식을 저장해 두고 다음에는 그 이름만 말해 다시 맡깁니다</span></div></li>
-          <li><div><b>정해 둔 시간에 인공지능이 하는 매주 할 일</b><span>켜 둔 내 컴퓨터에서 인공지능이 하고 나는 결과를 확인합니다</span></div></li>
-          <li><div><b>내 안전 규칙</b><span>인공지능에게 보여 줘도 되는 자료와 맡겨도 되는 일을 정해 둔 글입니다</span></div></li>
-          <li><div><b>회차별 정리본과 온라인 과정</b><span>1기 수강료에 들어 있고 1기가 끝난 뒤에도 다시 봅니다</span></div></li>
-        </ul>
+    <div class="eyebrow">가격</div>
+    <h2>17회 전체, 한 번만 냅니다</h2>
+    <div class="tiers">
+      <div class="tier main">
+        <span class="who">얼리버드</span>
+        <span class="v price-flow"><span class="was"><span class="sr-only">일반 가격 </span>399,000<small>원</small></span><span class="now"><span class="sr-only">얼리버드 가격 </span>299,000<small>원</small></span></span>
+        <span class="per">2026년 12월 6일(일) 23:59까지 신청서를 내신 분</span>
       </div>
-      <div class="become">
-        <span class="become-k">16주 뒤의 나</span>
-        <p class="become-line">인공지능이 움직이는 원리를 알고<br>새 일도 내 비서에게 맡길 방법을 스스로 정하는 사람</p>
-        <p>16주 동안 내 비서를 직접 만들며 원리를 익힙니다. 그 원리가 회사 일과 사업, 교회 일에 인공지능을 여러 방식으로 적용해 볼 기반이 됩니다. 나눔지를 맡기던 방법을 교회 행사 안내문에 써 보는 식입니다.</p>
+      <div class="tier">
+        <span class="who">일반</span>
+        <span class="v">399,000<small>원</small></span>
+        <span class="per">12월 7일(월)부터 12월 31일(목) 23:59까지 신청서를 내신 분</span>
       </div>
+      <div class="tier">
+        <span class="who">속성편(4주) 수강자</span>
+        <span class="v">199,000<small>원</small></span>
+        <span class="per">12월 31일(목) 23:59까지. 신청서에 속성편 수강을 적어 주시면 명단과 맞춰 확인합니다.</span>
+      </div>
+    </div>
+    <p class="anchor-note">교회에서 여는 강의라 1기에는 얼리버드와 속성편 수강자 가격을 둡니다. <b>어느 가격으로 신청해도 받는 것은 같습니다.</b></p>
+    <div class="included">
+      <h4>수강료에 들어 있는 것</h4>
+      <ul>
+        <li><div><b>토요일 수업 17회</b><span>오리엔테이션 1회와 수업 16회</span></div></li>
+        <li><div><b>현장 참여 혜택</b><span>혼자 실습할 때 개발대장이 내 화면을 봐 드리고, 수업 뒤 12:00–12:30에 묻고 답합니다</span></div></li>
+        <li><div><b>줌 참여</b><span>원리와 시범을 실시간으로 보고, 실습은 수업 뒤에 해서 결과를 단톡방에 올립니다</span></div></li>
+        <li><div><b>회차별 정리본</b><span>그 주에 배운 원리와 따라 한 순서를 정리해 드립니다</span></div></li>
+        <li><div><b>온라인 과정 "인공지능 다스리기"</b><span>HolyGround에서 따로 사면 399,000원입니다. 입금을 확인하면 바로 열리고 기한 없이 봅니다</span></div></li>
+        <li><div><b>1기 텔레그램 단톡방</b><span>수업 밖에서 막힌 것을 물으면 개발대장이 답합니다</span></div></li>
+      </ul>
+    </div>
+    <p class="derived">※ 가격 기한은 신청서를 낸 시각으로 봅니다. 인공지능 유료 구독료는 수강료와 따로 냅니다.</p>
+    <div class="cta-inline" style="padding-top:var(--space-8)">
+      <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScMMrUAnOMH92W9ywit6_1FUEVDUB-O7mseb-deKPAyK4X7kg/viewform">신청서 작성하기</a>
     </div>
   </div>
 </section>
 
-<!-- ═══ 04 MAKE ═══ -->
-<section class="scene reveal" id="s-make">
+<!-- ═══ 04 COURSE ═══ -->
+<section class="scene curri" id="s-course">
   <div class="container">
-    <div class="eyebrow">결과물</div>
-    <h2>내 인공지능 비서를 직접 만듭니다</h2>
-    <p class="lede">매주 원리를 듣고 내 인공지능 비서에 하나씩 더해 만듭니다. 다음 주에는 지난주에 만든 것에 이어서 만들고 만든 것은 <b>내 컴퓨터에 그대로 남습니다</b>.</p>
-
-    <div class="outcomes">
-      <div class="outcome">
-        <div class="vis" aria-hidden="true"><svg class="ovis" viewBox="0 0 160 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect class="card" x="22" y="14" width="116" height="74" rx="6"/>
-          <path class="ln" d="M10 100h140l-8-12H18z" fill="var(--color-bg-base)"/>
-          <rect class="card" x="34" y="28" width="28" height="38" rx="4"/>
-          <rect class="soft" x="66" y="28" width="28" height="38" rx="4"/>
-          <rect class="acc" x="66" y="28" width="28" height="38" rx="4"/>
-          <rect class="card" x="98" y="28" width="28" height="38" rx="4"/>
-          <path class="acc" d="m74 46 4.5 4.5L87 42"/>
-          <path class="ink" d="M40 40h16M40 48h10M104 40h16M104 48h10"/>
-          <path class="acc" d="M34 76h24"/>
-          <path class="ln" d="M62 76h4"/>
-        </svg></div>
-        <div class="body">
-          <span class="kick">1월 23일 수업부터</span>
-          <h3>내 파일을 직접 고치는 인공지능</h3>
-          <p>채팅창에서 받은 답을 복사해 옮겨 붙이던 일을 인공지능이 내 컴퓨터의 파일을 열어 바로 고칩니다. 예를 들어 "이 문서의 날짜를 다음 주로 바꿔 줘"라고 하면 그 문서 파일이 고쳐집니다. Claude처럼 ChatGPT와 비슷한 인공지능을 <b>내 컴퓨터에 설치하는 것</b>부터 수업에서 같이 합니다.</p>
-          <div class="oflow"><div><i>맡기는 것</i>고칠 파일과 바꿀 내용</div><div><i>인공지능이 하는 일</i>파일을 읽고 고침</div><div><i>결과물</i>고쳐진 내 파일</div></div>
-        </div>
-      </div>
-      <div class="outcome">
-        <div class="vis" aria-hidden="true"><svg class="ovis" viewBox="0 0 160 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path class="card" d="M18 30h30l8 8h50a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V30z"/>
-          <rect class="card" x="30" y="54" width="26" height="16" rx="3"/>
-          <rect class="card" x="30" y="76" width="26" height="16" rx="3"/>
-          <path class="ink" d="M64 62h20M64 84h20"/>
-          <rect class="card" x="94" y="26" width="48" height="64" rx="5"/>
-          <path class="acc" d="M102 38h24"/>
-          <path class="ink" d="M102 48h32M102 56h32M102 64h24"/>
-          <circle class="accf" cx="134" cy="88" r="11" stroke="none"/>
-          <path d="m129.5 88 3 3 6-7" stroke="var(--color-fg-on-accent)" stroke-width="2.5"/>
-        </svg></div>
-        <div class="body">
-          <span class="kick">2월 20일 수업부터</span>
-          <h3>인공지능이 먼저 읽는 내 일 설명서</h3>
-          <p>내 일하는 방식과 기준을 한 번 적어 두면 인공지능이 일을 시작할 때마다 이 설명서를 먼저 읽고 그 기준대로 합니다.</p>
-          <div class="oflow"><div><i>맡기는 것</i>내 일하는 방식과 기준</div><div><i>인공지능이 하는 일</i>설명서를 읽고 그 기준대로 작업</div><div><i>결과물</i>내 기준을 따른 결과물</div></div>
-        </div>
-      </div>
-      <div class="outcome">
-        <div class="vis" aria-hidden="true"><svg class="ovis" viewBox="0 0 160 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path class="ln" d="M56 52H30M104 52h26M80 68v22"/>
-          <rect class="card" x="56" y="36" width="48" height="32" rx="6"/>
-          <path class="acc" d="M64 46h24"/>
-          <path class="ink" d="M64 56h16"/>
-          <circle class="card" cx="20" cy="52" r="10"/>
-          <path class="ink" d="M16 52h8M20 48v8"/>
-          <circle class="card" cx="140" cy="52" r="10"/>
-          <path class="ink" d="M136 52h8M140 48v8"/>
-          <circle class="accf" cx="80" cy="100" r="11" stroke="none"/>
-          <path d="m75.5 100 3 3 6-7" stroke="var(--color-fg-on-accent)" stroke-width="2.5"/>
-        </svg></div>
-        <div class="body">
-          <span class="kick">4월 10일 수업</span>
-          <h3>이름만 불러 다시 맡기는 내 일 방식</h3>
-          <p>잘 됐던 일 방식에 "주간 나눔지" 같은 이름을 붙여 저장해 두고 다음에는 이름만 불러 맡깁니다.</p>
-          <div class="oflow"><div><i>맡기는 것</i>저장한 이름과 이번 자료</div><div><i>인공지능이 하는 일</i>저장한 방식대로 처리</div><div><i>결과물</i>저장한 방식을 따른 결과물</div></div>
-        </div>
-      </div>
-      <div class="outcome">
-        <div class="vis" aria-hidden="true"><svg class="ovis" viewBox="0 0 160 120" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect class="card" x="60" y="38" width="40" height="50" rx="5"/>
-          <path class="ink" d="M68 50h24M68 58h24M68 66h16"/>
-          <path class="acc" d="m68 76 3.5 3.5 7-8"/>
-          <path class="acc" d="M80 16a46 46 0 0 1 46 46M80 108a46 46 0 0 1-46-46"/>
-          <path class="acc" d="m120 53 6 9 9-5M40 71l-6-9-9 5"/>
-          <circle class="accf" cx="80" cy="16" r="5.5" stroke="none"/>
-        </svg></div>
-        <div class="body">
-          <span class="kick">5월 1일 수료 수업</span>
-          <h3>정해 둔 시간에 인공지능이 해 두는 매주 할 일</h3>
-          <p>내 컴퓨터가 켜져 있으면 정해 둔 시간에 인공지능이 매주 돌아오는 일을 하고 나는 그 결과를 확인합니다. 이렇게 정해 둔 때에 인공지능이 일을 시작하게 해 두는 것을 흔히 자동화라고 부릅니다.</p>
-          <div class="oflow"><div><i>맡기는 것</i>할 일과 할 시간</div><div><i>인공지능이 하는 일</i>그 시간에 일하고 결과를 정리</div><div><i>결과물</i>정해 둔 시간에 정리된 결과물</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 05 CURRICULUM ═══ -->
-<section class="scene curri reveal" id="s-curri">
-  <div class="container">
-    <div class="eyebrow">커리큘럼</div>
-    <h2>오리엔테이션 뒤 16주 동안 이 순서로 만듭니다</h2>
-    <p class="lede">매주 내 인공지능 비서에 하나씩 더해 만듭니다. 그 주에 만드는 것이 왜 그렇게 움직이는지 원리를 듣고 개발대장이 하는 것을 본 뒤 함께 따라 만듭니다. 원리를 한 번 더 듣고 혼자 만들어 본 다음 <b>각자 만든 것을 그 시간에 같이 확인합니다</b>. 1월 9일 수업은 인공지능이 어떻게 움직이는지 설명하는 시간이라 원리를 넉넉히 다룹니다.</p>
+    <div class="eyebrow">16주 과정</div>
+    <h2>매주 하나씩 더해<br>내 일을 아는 비서로 만듭니다</h2>
     <div class="class-flow">
       <span class="cf-label">수업 흐름 · 2시간</span>
       <ol>
@@ -1264,296 +1127,127 @@
         <li><span>확인</span></li>
       </ol>
     </div>
-    <div class="curri-meta">
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5h12"/></svg>매주 토요일 10:00–12:00</span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13.5V6l5-3.5L13 6v7.5"/></svg>조이풀교회 현장 또는 줌 · 주마다 선택</span>
-      <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 13.5v-3M8 13.5V7M13.5 13.5V3.5"/></svg>개발 지식 없어도 됨</span>
-    </div>
 
-    <h3 class="wk-head"><span class="d">1월 2일 ~ 1월 30일</span>인공지능을 알고 내 컴퓨터에 설치하기</h3>
+    <h3 class="wk-head"><span class="d">1월 2일 ~ 1월 30일</span>인공지능이 내 컴퓨터에서 내 파일을 고칩니다</h3>
+    <p class="wk-lead">인공지능을 내 컴퓨터에 설치하고, 일을 시킬 때 갖출 것과 결과를 확인하는 법을 익힙니다.</p>
     <div class="wk-list">
-      <div class="wk"><span class="wk-no">1월 2일</span><div><span class="wk-title">오리엔테이션</span><span class="wk-take"><span class="k">준비</span><span>과정 안내, 텔레그램 단톡방 들어오기, 노트북과 인공지능 구독 확인</span></span></div></div>
-      <div class="wk"><span class="wk-no">1월 9일</span><div><span class="wk-title">인공지능 이해하기</span><span class="wk-take"><span class="k">결과물</span><span>내 일 가운데 인공지능에게 맡길 일 목록</span></span></div></div>
-      <div class="wk"><span class="wk-no">1월 16일</span><div><span class="wk-title">인공지능에게 일 시키고 결과 확인하기</span><span class="wk-take"><span class="k">결과물</span><span>목적, 자료, 조건, 결과 모양을 갖춘 부탁 글과 결과 확인 목록</span></span></div></div>
-      <div class="wk"><span class="wk-no">1월 23일</span><div><span class="wk-title">내 컴퓨터에 인공지능 설치하기</span><span class="wk-take"><span class="k">결과물</span><span>내 컴퓨터에 설치해 내 파일을 다루는 인공지능</span></span></div></div>
-      <div class="wk"><span class="wk-no">1월 30일</span><div><span class="wk-title">내 컴퓨터의 인공지능과 일하기</span><span class="wk-take"><span class="k">결과물</span><span>인공지능이 읽고 고친 내 파일</span></span></div></div>
+      <div class="wk"><span class="wk-no">1월 2일</span><div><span class="wk-title">오리엔테이션</span></div></div>
+      <div class="wk"><span class="wk-no">1월 9일</span><div><span class="wk-title">인공지능 이해하기</span></div></div>
+      <div class="wk"><span class="wk-no">1월 16일</span><div><span class="wk-title">인공지능에게 일 시키고 결과 확인하기</span></div></div>
+      <div class="wk"><span class="wk-no">1월 23일</span><div><span class="wk-title">내 컴퓨터에 인공지능 설치하기</span></div></div>
+      <div class="wk"><span class="wk-no">1월 30일</span><div><span class="wk-title">내 컴퓨터의 인공지능과 일하기</span></div></div>
       <div class="wk off">2월 6일은 설 연휴로 쉽니다</div>
     </div>
 
-    <h3 class="wk-head"><span class="d">2월 13일 ~ 3월 13일</span>안전 규칙과 내 일 설명서 갖추기</h3>
+    <h3 class="wk-head"><span class="d">2월 13일 ~ 3월 13일</span>인공지능이 내 일 설명서를 먼저 읽고 일합니다</h3>
+    <p class="wk-lead">보여 줘도 되는 자료를 정한 안전 규칙과, 내 일의 양식과 기준을 적은 설명서를 만듭니다.</p>
     <div class="wk-list">
-      <div class="wk"><span class="wk-no">2월 13일</span><div><span class="wk-title">인공지능을 안전하게 사용하기</span><span class="wk-take"><span class="k">결과물</span><span>인공지능에게 보여 줘도 되는 자료와 맡겨도 되는 일을 정한 내 안전 규칙</span></span></div></div>
-      <div class="wk"><span class="wk-no">2월 20일</span><div><span class="wk-title">인공지능이 읽을 글 쓰기</span><span class="wk-take"><span class="k">결과물</span><span>내 일 설명서 첫 원고 (일의 양식과 기준을 적은 글)</span></span></div></div>
-      <div class="wk"><span class="wk-no">2월 27일</span><div><span class="wk-title">사람이 읽을 글 쓰기</span><span class="wk-take"><span class="k">결과물</span><span>읽는 사람에게 맞게 다듬어 실제로 보낼 공지나 메일</span></span></div></div>
-      <div class="wk"><span class="wk-no">3월 6일</span><div><span class="wk-title">말로 컴퓨터 사용하기</span><span class="wk-take"><span class="k">결과물</span><span>명령어를 몰라도 말로 시켜 해 본 폴더 정리와 컴퓨터 설정</span></span></div></div>
-      <div class="wk"><span class="wk-no">3월 13일</span><div><span class="wk-title">인공지능과 일할 내 폴더 만들고 살펴보기</span><span class="wk-take"><span class="k">결과물</span><span>설명서와 자료를 넣어 둔 내 폴더 (인공지능이 이 폴더 안에서 일합니다)</span></span></div></div>
+      <div class="wk"><span class="wk-no">2월 13일</span><div><span class="wk-title">인공지능을 안전하게 사용하기</span></div></div>
+      <div class="wk"><span class="wk-no">2월 20일</span><div><span class="wk-title">인공지능이 읽을 글 쓰기</span></div></div>
+      <div class="wk"><span class="wk-no">2월 27일</span><div><span class="wk-title">사람이 읽을 글 쓰기</span></div></div>
+      <div class="wk"><span class="wk-no">3월 6일</span><div><span class="wk-title">말로 컴퓨터 사용하기</span></div></div>
+      <div class="wk"><span class="wk-no">3월 13일</span><div><span class="wk-title">인공지능과 일할 내 폴더 만들기</span></div></div>
     </div>
 
-    <h3 class="wk-head"><span class="d">3월 20일 ~ 5월 1일</span>함께 계획하고, 자료를 모으고, 맡기기</h3>
+    <h3 class="wk-head"><span class="d">3월 20일 ~ 5월 1일</span>잘 된 방식은 이름으로, 매주 할 일은 정해 둔 시간에 맡깁니다</h3>
+    <p class="wk-lead">함께 세운 계획, 공유 폴더, 모아 둔 자료와 결과를 먼저 살펴보는 인공지능까지 더해 마무리합니다.</p>
     <div class="wk-list">
-      <div class="wk"><span class="wk-no">3월 20일</span><div><span class="wk-title">인공지능과 함께 계획 세우기</span><span class="wk-take"><span class="k">결과물</span><span>인공지능이 묻고 내가 답하며 정리한 일의 계획 (예: 교회 행사, 새 사업 구상)</span></span></div></div>
-      <div class="wk"><span class="wk-no">3월 27일</span><div><span class="wk-title">일마다 폴더 나누고 예전으로 되돌리기</span><span class="wk-take"><span class="k">결과물</span><span>일마다 나눈 폴더, 바뀐 내용을 기록해 두었다가 고치기 전으로 되돌려 본 경험</span></span></div></div>
-      <div class="wk"><span class="wk-no">4월 3일</span><div><span class="wk-title">구글 드라이브 같은 공유 폴더 연결하기</span><span class="wk-take"><span class="k">결과물</span><span>인공지능이 열어 읽을 수 있게 이어 둔 공유 폴더와 자료 두는 규칙</span></span></div></div>
-      <div class="wk"><span class="wk-no">4월 10일</span><div><span class="wk-title">내 일 방식 저장하기</span><span class="wk-take"><span class="k">결과물</span><span>이름을 붙여 저장한 내 일 방식과 써 보며 고친 내용</span></span></div></div>
-      <div class="wk"><span class="wk-no">4월 17일</span><div><span class="wk-title">결과를 먼저 살펴볼 인공지능 두고 다른 서비스 잇기</span><span class="wk-take"><span class="k">결과물</span><span>내가 보기 전에 결과를 먼저 살펴보는 인공지능, 인공지능이 일할 때 쓰도록 이어 둔 다른 앱이나 서비스</span></span></div></div>
-      <div class="wk"><span class="wk-no">4월 24일</span><div><span class="wk-title">모아 둔 자료로 답하게 하기</span><span class="wk-take"><span class="k">결과물</span><span>받은 그대로의 자료와 내가 정리한 내용을 나눠 모은 폴더, 인공지능이 그 자료를 찾아보고 어디서 찾았는지 밝혀 쓴 답</span></span></div></div>
-      <div class="wk"><span class="wk-no">5월 1일</span><div><span class="wk-title">매주 할 일 정해 둔 시간에 맡기기 (수료)</span><span class="wk-take"><span class="k">결과물</span><span>정해 둔 시간에 인공지능이 해 두는 매주 할 일</span></span></div></div>
+      <div class="wk"><span class="wk-no">3월 20일</span><div><span class="wk-title">인공지능과 함께 계획 세우기</span></div></div>
+      <div class="wk"><span class="wk-no">3월 27일</span><div><span class="wk-title">일마다 폴더 나누고 예전으로 되돌리기</span></div></div>
+      <div class="wk"><span class="wk-no">4월 3일</span><div><span class="wk-title">구글 드라이브 같은 공유 폴더 연결하기</span></div></div>
+      <div class="wk"><span class="wk-no">4월 10일</span><div><span class="wk-title">내 일 방식 이름 붙여 저장하기</span></div></div>
+      <div class="wk"><span class="wk-no">4월 17일</span><div><span class="wk-title">결과를 먼저 살펴볼 인공지능 두기</span></div></div>
+      <div class="wk"><span class="wk-no">4월 24일</span><div><span class="wk-title">모아 둔 자료로 답하게 하기</span></div></div>
+      <div class="wk"><span class="wk-no">5월 1일</span><div><span class="wk-title">매주 할 일 정해 둔 시간에 맡기기 (수료)</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 06 GET ═══ -->
-<section class="scene reveal" id="s-get">
+<!-- ═══ 05 TARGET ═══ -->
+<section class="scene target" id="s-target">
   <div class="container">
-    <div class="eyebrow">구성</div>
-    <h2>토요일 수업에<br>온라인 과정까지 드립니다</h2>
-    <p class="lede">1기 수강료에 오리엔테이션을 더한 토요일 수업 17회, 교회로 오시는 분께 드리는 현장 참여 혜택, 회차별 정리본, 1기 텔레그램 단톡방이 들어 있습니다. <b>따로 사면 399,000원인 온라인 과정</b>도 함께 드립니다.</p>
-    <div class="results six">
-      <div class="result">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect class="card" x="38" y="14" width="64" height="62" rx="6"/>
-          <path class="ln" d="M38 31h64"/>
-          <path class="ink" d="M54 9v10M86 9v10"/>
-          <circle class="accf" cx="54" cy="45" r="4.5" stroke="none"/>
-          <circle class="ln" cx="70" cy="45" r="4.5"/>
-          <circle class="ln" cx="86" cy="45" r="4.5"/>
-          <circle class="ln" cx="54" cy="61" r="4.5"/>
-          <circle class="ln" cx="70" cy="61" r="4.5"/>
-          <circle class="ln" cx="86" cy="61" r="4.5"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>토요일 수업 17회</h4>
-          <ul>
-            <li>매주 원리를 듣고 내 인공지능 비서를 같이 만들어 갑니다</li>
-            <li>수업마다 내 일로 직접 만들어 봅니다</li>
-          </ul>
+    <div class="eyebrow">수강 대상</div>
+    <h2>일터와 사역에서<br>인공지능을 쓰려는 분</h2>
+    <div class="stories">
+      <article class="story">
+        <div class="pic"><svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(60% 0.13 158 / .18)"/><circle cx="32" cy="25" r="8" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M17 52a15 15 0 0 1 30 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><rect x="42" y="14" width="12" height="15" rx="2" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M45 19h6M45 23h4" stroke="oklch(48% 0.008 90)"/></svg></div>
+        <div class="s-body">
+          <div class="s-who">직장인과 사업하시는 분 · 회사 일과 내 사업</div>
+          <p class="s-tale">보고서나 안내 메일을 시켜 봐도 옮겨 붙이고 고치는 일은 여전히 내 몫입니다. <span class="turn">내 일의 기준을 설명서로 적어 두면 인공지능이 그 기준대로 초안을 만들고, 나는 결과를 확인합니다.</span></p>
         </div>
-      </div>
-      <div class="result">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle class="ink" cx="34" cy="32" r="7"/>
-          <path class="ink" d="M22 56a12 12 0 0 1 24 0"/>
-          <rect class="card" x="58" y="16" width="62" height="42" rx="5"/>
-          <path class="ln" d="M89 58v8M76 66h26"/>
-          <path class="ink" d="M68 30h30M68 38h22"/>
-          <path class="acc" d="m94 44 5 5 11-12"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>현장 참여 혜택</h4>
-          <span class="r-sub">교회로 직접 오시는 분께</span>
-          <ul>
-            <li>혼자 실습하는 동안 개발대장이 내 화면을 직접 봐 드립니다</li>
-            <li>수업 뒤 12:00–12:30에 현장에서 묻고 답합니다</li>
-          </ul>
+      </article>
+      <article class="story">
+        <div class="pic"><svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(60% 0.13 158 / .18)"/><circle cx="32" cy="25" r="8" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M17 52a15 15 0 0 1 30 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M42 21l8-6 8 6" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><rect x="44" y="21" width="12" height="10" rx="1" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M50 7v6M47.5 9.5h5" stroke="oklch(42% 0.14 158)"/><path d="M50 31v-4" stroke="oklch(48% 0.008 90)"/></svg></div>
+        <div class="s-body">
+          <div class="s-who">사역자와 성도 · 매주 돌아오는 교회 문서</div>
+          <p class="s-tale">설교 요약, 나눔지, 교회 공지를 매주 맡지만 형식이 매번 달라 다시 손이 갑니다. <span class="turn">그 형식을 설명서로 남겨 두면 인공지능이 같은 형식으로 초안을 만들고, 나는 읽고 확인합니다.</span></p>
         </div>
-      </div>
-      <div class="result">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect class="card" x="26" y="16" width="68" height="52" rx="6"/>
-          <path class="ink" d="M94 34l20-11v38l-20-11"/>
-          <circle class="acc" cx="60" cy="36" r="7"/>
-          <path class="acc" d="M47 58a13 13 0 0 1 26 0"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>줌 참여</h4>
-          <ul>
-            <li>집에서 줌 화상 회의로 원리와 시범을 실시간으로 봅니다</li>
-            <li>혼자 해 보기는 수업이 끝난 뒤 집에서 하고 만든 결과를 1기 텔레그램 단톡방에 올립니다</li>
-            <li>막힌 것은 텔레그램 단톡방에서 묻습니다</li>
-          </ul>
-        </div>
-      </div>
-      <div class="result">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect class="card" x="34" y="12" width="72" height="50" rx="6"/>
-          <path class="accf" d="M63 26v22l18-11z" stroke="none"/>
-          <path class="ln" d="M34 76h72"/>
-          <path class="acc" d="M34 76h32"/>
-          <circle class="accf" cx="66" cy="76" r="4.5" stroke="none"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>회차별 정리본</h4>
-          <ul>
-            <li>그 주에 배운 원리와 따라 한 순서를 정리해 드립니다</li>
-            <li>수업은 현장이나 줌에서 실시간으로 듣습니다</li>
-          </ul>
-        </div>
-      </div>
-      <div class="result feat">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect class="card" x="34" y="8" width="56" height="60" rx="5"/>
-          <rect class="card" x="52" y="20" width="56" height="62" rx="5"/>
-          <path class="accf" d="M72 34v16l14-8z" stroke="none"/>
-          <path class="ink" d="M62 62h36M62 71h24"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>온라인 과정 "인공지능 다스리기"</h4>
-          <span class="r-sub">온라인 강의 사이트 HolyGround(홀리그라운드)에서 지금 따로 사면 399,000원인 과정 · 1기 수강료에 들어 있습니다</span>
-          <ul>
-            <li>입금을 확인하면 초대해 드려 지금 있는 강의 영상을 바로 봅니다</li>
-            <li>1기가 끝난 뒤에도 기한 없이 봅니다</li>
-            <li>1기 수업 내용도 이 과정에 정리해 담습니다</li>
-          </ul>
-        </div>
-      </div>
-      <div class="result">
-        <div class="rvis"><svg class="ovis" viewBox="0 0 140 90" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path class="card" d="M30 12h52a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H48l-10 9v-9h-8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/>
-          <path class="ink" d="M36 24h36M36 32h22"/>
-          <path class="soft" d="M62 40h48a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v9l-10-9H62a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z"/>
-          <path class="acc" d="M62 40h48a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v9l-10-9H62a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z"/>
-          <path class="acc" d="M68 52h34M68 60h20"/>
-        </svg></div>
-        <div class="rbody">
-          <h4>1기 텔레그램 단톡방</h4>
-          <ul>
-            <li>수업 밖에서 막힌 것을 물으면 개발대장이 답합니다</li>
-          </ul>
-        </div>
-      </div>
+      </article>
     </div>
+    <p class="target-close">어느 쪽이든 같은 수업에서 같은 원리를 배우고, 비서는 각자 자기 일에 맞게 만듭니다.</p>
   </div>
 </section>
 
-<!-- ═══ 07 TEACHER ═══ -->
-<section class="scene reveal" id="s-teacher" style="padding-top:0">
+<!-- ═══ 06 TEACHER + REVIEWS ═══ -->
+<section class="scene" id="s-teacher" style="padding-top:0">
   <div class="container">
-    <div class="eyebrow">강사</div>
-    <h2>개발대장이 같이 합니다</h2>
+    <div class="eyebrow">개발대장</div>
+    <h2>개발대장이 같이 만듭니다</h2>
     <div class="teacher">
       <div class="teacher-pic"><svg viewBox="0 0 64 64" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="64" height="64" fill="oklch(48% 0.16 158 / .16)"/><circle cx="30" cy="24" r="9" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><path d="M14 54a16 16 0 0 1 32 0" fill="oklch(99% 0.004 90)" stroke="oklch(42% 0.14 158)"/><rect x="44" y="16" width="13" height="10" rx="2" fill="oklch(99% 0.004 90)" stroke="oklch(48% 0.008 90)"/><path d="M50.5 16v-3.5" stroke="oklch(48% 0.008 90)"/><circle cx="50.5" cy="11" r="1.5" fill="oklch(42% 0.14 158)" stroke="none"/><circle cx="48" cy="21" r="1.2" fill="oklch(48% 0.008 90)" stroke="none"/><circle cx="53" cy="21" r="1.2" fill="oklch(48% 0.008 90)" stroke="none"/></svg></div>
       <div>
         <div class="teacher-head">
           <span class="teacher-name">개발대장</span>
           <span class="teacher-title">13년 차 소프트웨어 아키텍트</span>
-          <span class="teacher-title">· 소프트웨어 전체의 설계를 맡아 온 개발자</span>
         </div>
         <div class="teacher-rows">
           <div><span class="t">요즘은</span><span>자기 일 전체를 <b>인공지능이 일하는 폴더</b>에 모아 두고 인공지능과 함께 합니다.</span></div>
-          <div><span class="t">여기서는</span><span>자기가 일하는 방식을 원리와 함께 보여 드리고 수강생이 각자 자기 비서를 만들도록 돕습니다. 매주 시범을 보이고 현장에서는 혼자 실습하는 동안 화면을 직접 봐 드립니다.</span></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ═══ 07b REVIEWS ═══ -->
-<section class="scene reveal" id="s-reviews">
-  <div class="container">
-    <div class="eyebrow">수강 후기</div>
-    <h2>4주 속성편을 먼저 들은<br>분들의 이야기</h2>
-    <p class="lede">교회에서 4주 동안 짧게 연 과정 "인공지능 다스리기 속성편"을 마치고 남겨 주신 후기입니다. 소개에 써도 된다고 답해 주신 분들의 글을 이름 없이 옮겼습니다.</p>
+    <div class="subhead">4주 속성편 수강생 후기</div>
     <div class="reviews">
       <figure class="review"><blockquote>"과거에 단어 하나하나를 키보드로 쳐서 며칠 동안 만들어야 했던 파일을 요번에 수정하는데 몇 분 만에 해 준 AI에 대해 신나고 놀라웠던 것은 완전히 선생님 덕분이었죠."</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"처음 수업에 들어갔을 때는 프로그램을 사용하는 것 자체가 낯설어서 어렵게 느껴졌는데, 전자책 보면서 실습을 하다 보니 점점 수업도 이해되고 재미도 있었습니다. … 수업 시수가 짧아서 아쉽네요ㅠㅠ"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"거의 컴맹이어서 수업에 따라가기 어려웠지만 복습하면서 다시 해보니 어느 정도 따라갈 수 있었어요. … 선생님 말씀처럼 챗지피티를 계속 활용해서 문제를 내 힘으로 해결할 수 있어서 좋았습니다."</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
       <figure class="review"><blockquote>"어렵게 느꼈었던 AI 관련 지식을 재밌고 알기 쉽게 그리고 열정적으로 수업 진행해주셔서 4주간의 교육 시간이 금방 지나간 것 같아요. 알려주신 내용을 현재 업무에서 자동화해서 사용하고 있고 업무에 큰 도움이 되고 있습니다!"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"상상했던 일들이 하나씩 실현되고 있어요:)"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"ai를 다스림으로 많은 영역 가운데 실제적인 도움이 돼서, 사업과 관심 분야뿐 아니라, 가장 중요한 마지막 시대에 하나님 나라의 확장에 중요한 도구가 될 것이라는 감동이 있습니다!"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
       <figure class="review"><blockquote>"무엇보다 친절한 쌤의 왕초보도 할 수 있도록 개념 설명도 좋았습니당. 이론 수업 후 자연스럽게 연결되는 실전 수업도 좋았구요. … 지금 자동화 하나 완성했어요 ㅋㅋ"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"전체적으로 유익했다. 처음 접하는 것이라 용어부터 생소했으나 설명을 잘해주셔서 감사했습니다."</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"방대한 내용을 짧은 시간에 가르쳐주셔서 감사했습니다. 용어들이 낯설어서 완전히 체화되진 않았지만 잘 적용해서 사용해보겠습니다. 귀한 스킬들을 공유해주셔서 감사합니다!"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
-      <figure class="review"><blockquote>"… ai 언어에 있어서 따라가는 게 좀 힘들었습니다. (그래도 예시를 들어주셔서 많이 알아듣게 되었어요!)"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
+      <figure class="review"><blockquote>"ai를 다스림으로 많은 영역 가운데 실제적인 도움이 돼서, 사업과 관심 분야뿐 아니라, 가장 중요한 마지막 시대에 하나님 나라의 확장에 중요한 도구가 될 것이라는 감동이 있습니다!"</blockquote><figcaption>4주 속성편 수강생</figcaption></figure>
     </div>
-    <p class="anchor-note">속성편에서는 개발대장이 미리 만들어 둔 인공지능 비서로 내 일을 바로 맡겨 봤습니다. 수업 시간이 짧고 용어가 낯설었다는 이야기도 남겨 주셨습니다. <b>1기는 16주 동안 원리를 이해하며 내 인공지능 비서를 직접 만들어 갑니다.</b></p>
-    <p class="review-note">※ 4주 속성편 수강생의 후기입니다. 후기 내용과 상관없이 설문을 내 주신 모든 분께 감사의 뜻으로 HolyGround 할인 혜택을 드렸습니다. 후기는 각자의 경험이고 걸리는 시간과 결과는 사람마다 다릅니다.</p>
+    <p class="review-note">※ 4주 속성편 마지막 설문을 내 주신 모든 분께 HolyGround 할인 혜택을 드렸습니다.</p>
   </div>
 </section>
 
-<!-- ═══ 08 CHECK ═══ -->
-<section class="scene reveal" id="s-check" style="background:var(--color-bg-muted)">
-  <div class="container">
-    <div class="eyebrow">신청 전 확인</div>
-    <h2>시작 전에 확인하실 것</h2>
-    <div class="bounds">
-      <div class="bound give">
-        <h3><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>알아 두실 것</h3>
-        <ul>
-          <li><span class="m">구독</span><span>인공지능 채팅 서비스 Claude, ChatGPT, Gemini 가운데 하나를 기본 유료 요금제 이상으로 구독해야 합니다.<small>구독료는 수강료와 따로 냅니다. 무료로만 쓰시던 분은 첫 수업 전에 유료 구독을 시작하시면 됩니다.</small></span></li>
-          <li><span class="m">인공지능</span><span>내 컴퓨터에서 일할 인공지능은 Claude를 권합니다.<small>ChatGPT나 Gemini를 구독하신 분은 같은 회사가 만든 Codex나 Antigravity로 따라오실 수 있습니다. 설치는 수업에서 같이 합니다.</small></span></li>
-          <li><span class="m">Orca</span><span>내 컴퓨터에서 인공지능에게 일을 시키고 결과를 보는 무료 앱입니다.<small>카톡 대화창처럼 인공지능과 주고받는 창을 여러 개 띄워 한 화면에서 봅니다. 수업에서 함께 설치합니다.</small></span></li>
-          <li><span class="m">노트북</span><span>현장으로 오는 분은 노트북을 가져옵니다.<small>Windows와 Mac 모두 됩니다.</small></span></li>
-          <li><span class="m">수업 방식</span><span>수업은 현장이나 줌에서 실시간으로 듣습니다.<small>회차마다 정리본을 드립니다.</small></span></li>
-          <li><span class="m">후기</span><span>1기 수강생께는 과정 중간과 수료 때 후기를 부탁드립니다.</span></li>
-        </ul>
-      </div>
-      <div class="bound keep">
-        <h3><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>이런 분께는 맞지 않습니다</h3>
-        <ul>
-          <li><span class="m">×</span><span>내 컴퓨터 설치를 다른 사람이 대신 해 주길 바라는 분<small>설치는 수업에서 같이 하지만 각자 자기 손으로 직접 합니다.</small></span></li>
-          <li><span class="m">×</span><span>컴퓨터를 쓰지 못하는 분<small>컴퓨터로 문서와 파일을 다루시는 분이 대상입니다.</small></span></li>
-          <li><span class="m">×</span><span>회사 보안 규정 때문에 인공지능을 쓸 수 없는 분</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 09 FAQ ═══ -->
-<section class="scene reveal" id="s-faq">
+<!-- ═══ 07 FAQ ═══ -->
+<section class="scene" id="s-faq">
   <div class="container">
     <div class="eyebrow">신청 전 마지막 질문</div>
     <h2>자주 묻는 질문</h2>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">코딩이나 개발을 몰라도 들을 수 있나요?</summary><div class="collapse-content"><p>네, 코딩이나 개발을 몰라도 되고 인공지능을 써 본 적이 없어도 됩니다. 컴퓨터로 문서와 파일을 다루시면 따라오실 수 있습니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">교인이 아니어도 신청할 수 있나요?</summary><div class="collapse-content"><p>네, 교회 밖에서 오시는 분도 신청하실 수 있습니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">줌으로만 참여해도 되나요?</summary><div class="collapse-content"><p>네, 모든 주를 줌으로 참여하셔도 됩니다. 혼자 실습은 수업 뒤 과제로 하고 막힌 것은 텔레그램 단톡방에서 물으시면 됩니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">빠지는 주가 있으면 어떻게 되나요?</summary><div class="collapse-content"><p>그 주 수업은 정리본으로 따라오시면 됩니다. 주마다 현장과 줌 가운데 고르실 수도 있습니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">미리 설치해 가야 하나요?</summary><div class="collapse-content"><p>수업 전에 준비하실 것은 인공지능 유료 구독입니다. 내 컴퓨터에서 일할 인공지능과 Orca는 수업에서 같이 설치합니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">인공지능 유료 구독이 꼭 있어야 하나요?</summary><div class="collapse-content"><p>네, Claude, ChatGPT, Gemini 가운데 하나를 기본 유료 요금제 이상으로 구독하셔야 합니다. 구독료는 수강료와 따로 내고 무료로만 쓰시던 분은 첫 수업 전에 구독을 시작하시면 됩니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">2기도 같은 가격인가요?</summary><div class="collapse-content"><p>2기부터 가격이 오릅니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">속성편을 들었는데 1기도 들을 만한가요?</summary><div class="collapse-content"><p>네. 속성편에서는 개발대장이 미리 만들어 둔 인공지능 비서로 내 일을 바로 맡겨 봤습니다. 1기에서는 인공지능이 내 말을 어떻게 알아듣는지 원리를 이해하면서 내 인공지능 비서를 처음부터 직접 만들어 갑니다. 속성편을 들은 분은 2026년 12월 31일(목) 23:59까지 199,000원으로 신청하실 수 있습니다.</p></div></details>
-    <details class="collapse collapse-plus bg-base-200 border border-base-300"><summary class="collapse-title">환불은 어떻게 되나요?</summary><div class="collapse-content"><p>2026년 12월 31일까지 텔레그램 단톡방이나 <a href="https://open.kakao.com/me/captaindev">개발대장 카톡</a>으로 취소 메시지를 보내 주시면 전액 환불합니다. 2027년 1월 1일부터는 환불하지 않습니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">코딩이나 개발을 몰라도 들을 수 있나요?</summary><div class="collapse-content"><p>네, 개발 지식이나 인공지능을 써 본 경험이 없어도 됩니다. 컴퓨터로 문서와 파일을 다루시면 따라오실 수 있습니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">교인이 아니어도 신청할 수 있나요?</summary><div class="collapse-content"><p>네, 교회 밖에서 오시는 분도 신청하실 수 있습니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">줌으로만 참여하거나 빠지는 주가 있어도 되나요?</summary><div class="collapse-content"><p>네, 모든 주를 줌으로 참여하셔도 됩니다. 수업은 실시간으로 듣고, 빠진 주는 정리본으로 따라오시면 됩니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">속성편을 들었는데 1기도 들을 만한가요?</summary><div class="collapse-content"><p>속성편에서는 개발대장이 미리 만들어 둔 비서로 내 일을 바로 맡겨 봤습니다. 1기에서는 원리를 이해하면서 내 비서를 처음부터 직접 만들어 갑니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">2기도 같은 가격인가요?</summary><div class="collapse-content"><p>2기부터 가격이 오릅니다.</p></div></details>
+    <details class="collapse collapse-plus bg-base-200 border border-base-300" open><summary class="collapse-title">환불은 어떻게 되나요?</summary><div class="collapse-content"><p>2026년 12월 31일까지 텔레그램 단톡방이나 <a href="https://open.kakao.com/me/captaindev">개발대장 카톡</a>으로 취소를 알려 주시면 전액 환불합니다. 2027년 1월 1일부터는 환불하지 않습니다.</p></div></details>
+    <ul class="faq-notes">
+      <li><b>수업 방식</b><span>수업은 현장이나 줌에서 실시간으로 듣습니다. 회차마다 정리본을 드립니다.</span></li>
+      <li><b>맞지 않는 분</b><span>설치를 대신 해 주길 바라는 분, 컴퓨터를 쓰지 못하는 분, 회사 보안 규정 때문에 인공지능을 쓸 수 없는 분께는 맞지 않습니다.</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ═══ 10 PRICE ═══ -->
-<section class="scene reveal" id="s-price" style="background:var(--color-bg-muted)">
+<!-- ═══ 08 CLOSING + NOTICE ═══ -->
+<section class="scene closing" id="s-apply">
   <div class="container">
-    <div class="eyebrow">가격과 신청</div>
-    <h2>17회 전체, 한 번만 냅니다</h2>
-    <div class="tiers">
-      <div class="tier main">
-        <span class="who">얼리버드(일찍 신청하신 분) · 2026년 12월 6일(일) 23:59까지</span>
-        <p class="tier-lead">토요일 수업 17회에<br>온라인 과정(따로 사면 399,000원) 포함</p>
-        <span class="v price-flow"><span class="was"><span class="sr-only">일반 가격 </span>399,000<small>원</small></span><span class="now"><span class="sr-only">얼리버드 가격 </span>299,000<small>원</small></span></span>
-        <span class="per">12월 6일(일) 23:59까지 신청서를 내신 분</span>
-      </div>
-      <div class="tier">
-        <span class="who">일반</span>
-        <span class="v">399,000<small>원</small></span>
-        <span class="per">2026년 12월 7일(월)부터 12월 31일(목) 23:59까지 신청서를 내신 분</span>
-      </div>
-      <div class="tier">
-        <span class="who">속성편(4주) 수강자</span>
-        <span class="v">199,000<small>원</small></span>
-        <span class="per">교회에서 4주 동안 짧게 연 과정 "인공지능 다스리기 속성편"을 들은 분 · 2026년 12월 31일(목) 23:59까지. 신청서에 속성편 수강을 적어 주시면 수강 명단과 맞춰 확인합니다.</span>
-      </div>
-    </div>
-    <p class="anchor-note">교회에서 여는 강의라 1기에는 얼리버드와 속성편 수강자 가격을 둡니다. <b>어느 가격으로 신청해도 받는 것은 같습니다.</b></p>
-    <p class="derived">※ 가격 기한은 신청서를 낸 시각으로 봅니다. 수강료는 개발대장 계좌로 이체합니다.</p>
-
+    <h2>2027년 1월 2일,<br>같이 만들기 시작합니다.</h2>
     <div class="included apply-steps">
       <h4>신청 순서</h4>
       <ol>
-        <li><div><b>신청서 작성</b><span>신청서 작성하기 버튼을 누르면 구글 폼 신청서가 열립니다. 적어서 내 주시면 됩니다. 신청은 2026년 11월 28일(토)부터 12월 31일(목) 23:59까지 받습니다.</span></div></li>
-        <li><div><b>수강료 이체</b><span>신청서를 낸 뒤 3일 안에 내 가격에 맞는 수강료를 아래 계좌로 이체합니다. 입금자 이름은 신청서에 적은 이름과 같아야 합니다.</span><span class="account">신한은행 110-530-654322 (예금주 양은성)</span><span>3일 안에 이체하지 않으면 신청이 취소됩니다.</span></div></li>
-        <li><div><b>신청 확정</b><span>입금을 확인하면 신청 확정을 알려 드리고 온라인 과정 초대를 보내 드립니다.</span></div></li>
+        <li><div><b>신청서 작성</b><span>2026년 12월 31일(목) 23:59까지 받습니다.</span></div></li>
+        <li><div><b>3일 안에 이체</b><span>신청서를 낸 뒤 3일 안에 내 가격에 맞는 수강료를 이체합니다. 입금자 이름은 신청서에 적은 이름과 같아야 합니다.</span><span class="account">신한은행 110-530-654322 (예금주 양은성)</span><span>3일 안에 이체하지 않으면 신청이 취소됩니다.</span></div></li>
+        <li><div><b>신청 확정</b><span>입금을 확인하면 확정을 알려 드리고 온라인 과정 초대를 보내 드립니다.</span></div></li>
       </ol>
-      <p class="seq">정원 40명은 <b>입금이 확인된 순서</b>로 찹니다. 줌으로 참여하는 분도 정원에 들어갑니다.</p>
+      <p class="seq">정원 40명은 줌으로 참여하는 분까지 합쳐 <b>입금이 확인된 순서</b>로 찹니다.</p>
     </div>
-    <div class="cta-inline" style="padding-top:var(--space-10)">
-      <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScMMrUAnOMH92W9ywit6_1FUEVDUB-O7mseb-deKPAyK4X7kg/viewform">신청서 작성하기</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 11 CLOSING ═══ -->
-<section class="scene closing reveal">
-  <div class="container">
-    <h2>원리를 이해하면서<br>내 인공지능 비서를 직접 만듭니다.</h2>
-    <p class="lede">2027년 1월 2일(토) 오전 10시 오리엔테이션으로 시작합니다.<br>얼리버드는 2026년 12월 6일(일) 23:59까지입니다.</p>
     <a class="btn btn-primary btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLScMMrUAnOMH92W9ywit6_1FUEVDUB-O7mseb-deKPAyK4X7kg/viewform">인공지능 다스리기 1기 신청서 작성하기</a>
-    <p class="closing-ask">문의는 <a href="https://open.kakao.com/me/captaindev">개발대장 카톡</a>으로 받습니다.</p>
   </div>
 </section>
 
@@ -1561,14 +1255,11 @@
   <div class="container">
     <h3>안내</h3>
     <ul>
-      <li><b>일정</b><span>2027년 1월 2일부터 5월 1일까지 매주 토요일 오전 10시–12시, 오리엔테이션 포함 17회. 2월 6일(설 연휴)은 쉽니다.</span></li>
-      <li><b>장소</b><span>조이풀교회 현장 또는 줌. 주마다 고르실 수 있고 교회 주소는 신청하신 분께 따로 알려 드립니다.</span></li>
-      <li><b>준비물</b><span>인공지능 기본 유료 구독. 현장으로 오시는 분은 노트북이 필요합니다.</span></li>
-      <li><b>수강료</b><span>얼리버드 299,000원(12월 6일(일) 23:59까지) · 일반 399,000원 · 속성편(4주) 수강자 199,000원. 신청서를 낸 뒤 3일 안에 이체합니다.</span></li>
-      <li><b>신청</b><span>2026년 11월 28일(토)부터 12월 31일(목) 23:59까지, 정원 40명.</span></li>
+      <li><b>일정</b><span>2027년 1월 2일부터 5월 1일까지 매주 토요일 10:00–12:00, 오리엔테이션 포함 17회. 2월 6일(설 연휴)은 쉽니다.</span></li>
+      <li><b>장소</b><span>조이풀교회 현장 또는 줌, 주마다 고릅니다. 교회 주소는 신청하신 분께 따로 알려 드립니다.</span></li>
+      <li><b>준비물</b><span>Claude, ChatGPT, Gemini 가운데 하나의 기본 유료 요금제 이상 구독. 현장으로 오시는 분은 노트북(Windows, Mac 모두 됨). 설치는 수업에서 같이 합니다.</span></li>
       <li><b>문의</b><span><a href="https://open.kakao.com/me/captaindev">개발대장 카톡</a>. 신청 전에도 물어보실 수 있습니다.</span></li>
     </ul>
-    <p class="colophon">이 페이지도 개발대장이 인공지능에게 맡겨 만들었습니다.</p>
   </div>
 </div>
 
@@ -1589,9 +1280,6 @@
   if (Date.now() > EARLY_END) {
     document.querySelectorAll('[data-phase]').forEach(el => { el.hidden = el.dataset.phase === 'early'; });
   }
-
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   const links = [...document.querySelectorAll('#scenenav a')];
   const spy = new IntersectionObserver(es => {
