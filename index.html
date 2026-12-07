@@ -8191,7 +8191,7 @@
     document.querySelectorAll('[data-tier=regular]').forEach(e => { e.dataset.variant = 'emphasis'; });
   }
   if (now > CLOSED) {
-    document.querySelectorAll('a[href*="plantings/1/apply"]').forEach(a => { const b = document.createElement('span'); b.className = a.className; b.textContent = '신청이 마감되었습니다'; b.style.cssText = 'background:var(--muted);color:var(--foreground);cursor:default'; a.replaceWith(b); });
+    document.querySelectorAll('a[href*="docs.google.com/forms"]').forEach(a => { const b = document.createElement('span'); b.className = a.className; b.textContent = '신청이 마감되었습니다'; b.style.cssText = 'background:var(--muted);color:var(--foreground);cursor:default'; a.replaceWith(b); });
     document.querySelectorAll('#s-apply').forEach(e => { e.remove(); });
     document.querySelectorAll('[data-phase]').forEach(e => { e.hidden = true; });
   }
